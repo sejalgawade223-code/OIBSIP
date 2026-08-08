@@ -1,7 +1,3 @@
-# ============================================================
-# WeatherNow - Graphical User Interface
-# ============================================================
-
 import threading
 import tkinter as tk
 from datetime import datetime
@@ -44,9 +40,7 @@ from utils import (
 )
 
 
-# ============================================================
-# Weather App
-# ============================================================
+
 
 class WeatherApp:
 
@@ -80,15 +74,10 @@ class WeatherApp:
 
         self.create_ui()
 
-    # ========================================================
-    # CREATE UI
-    # ========================================================
 
     def create_ui(self):
 
-        # ----------------------------------------------------
-        # HEADER
-        # ----------------------------------------------------
+       
 
         header = tk.Frame(
             self.root,
@@ -131,9 +120,7 @@ class WeatherApp:
             anchor="w"
         )
 
-        # ----------------------------------------------------
-        # SEARCH
-        # ----------------------------------------------------
+      
 
         search_frame = tk.Frame(
             self.root,
@@ -170,9 +157,6 @@ class WeatherApp:
             lambda event: self.get_weather()
         )
 
-        # ----------------------------------------------------
-        # GET WEATHER BUTTON
-        # ----------------------------------------------------
 
         self.get_button = tk.Button(
             search_frame,
@@ -198,9 +182,8 @@ class WeatherApp:
             padx=5
         )
 
-        # ----------------------------------------------------
-        # LOCATION BUTTON
-        # ----------------------------------------------------
+        
+   
 
         self.location_button = tk.Button(
             search_frame,
@@ -225,9 +208,7 @@ class WeatherApp:
             side="left"
         )
 
-        # ----------------------------------------------------
-        # UNIT
-        # ----------------------------------------------------
+        
 
         unit_frame = tk.Frame(
             self.root,
@@ -274,9 +255,6 @@ class WeatherApp:
             padx=8
         )
 
-        # ----------------------------------------------------
-        # STATUS
-        # ----------------------------------------------------
 
         self.status_label = tk.Label(
             self.root,
@@ -296,9 +274,7 @@ class WeatherApp:
             pady=(8, 5)
         )
 
-        # ====================================================
-        # SCROLLABLE CONTENT AREA
-        # ====================================================
+      
 
         self.content_container = tk.Frame(
             self.root,
@@ -312,9 +288,7 @@ class WeatherApp:
             pady=(5, 25)
         )
 
-        # ----------------------------------------------------
-        # CANVAS
-        # ----------------------------------------------------
+    
 
         self.canvas = tk.Canvas(
             self.content_container,
@@ -329,9 +303,7 @@ class WeatherApp:
             expand=True
         )
 
-        # ----------------------------------------------------
-        # VERTICAL SCROLLBAR
-        # ----------------------------------------------------
+        
 
         self.scrollbar = tk.Scrollbar(
             self.content_container,
@@ -349,9 +321,7 @@ class WeatherApp:
             yscrollcommand=self.scrollbar.set
         )
 
-        # ----------------------------------------------------
-        # FRAME INSIDE CANVAS
-        # ----------------------------------------------------
+       
 
         self.content_frame = tk.Frame(
             self.canvas,
@@ -364,27 +334,22 @@ class WeatherApp:
             anchor="nw"
         )
 
-        # ----------------------------------------------------
-        # UPDATE SCROLL REGION
-        # ----------------------------------------------------
+        
+       
 
         self.content_frame.bind(
             "<Configure>",
             self.update_scroll_region
         )
 
-        # ----------------------------------------------------
-        # KEEP CONTENT WIDTH SAME AS CANVAS
-        # ----------------------------------------------------
+        
 
         self.canvas.bind(
             "<Configure>",
             self.resize_canvas_content
         )
 
-        # ----------------------------------------------------
-        # MOUSE WHEEL
-        # ----------------------------------------------------
+    
 
         self.canvas.bind_all(
             "<MouseWheel>",
@@ -402,15 +367,11 @@ class WeatherApp:
             self.on_mousewheel_linux_down
         )
 
-        # ----------------------------------------------------
-        # SHOW WELCOME
-        # ----------------------------------------------------
+       
 
         self.show_welcome()
 
-    # ========================================================
-    # UPDATE SCROLL REGION
-    # ========================================================
+   
 
     def update_scroll_region(self, event=None):
 
@@ -418,9 +379,7 @@ class WeatherApp:
             scrollregion=self.canvas.bbox("all")
         )
 
-    # ========================================================
-    # RESIZE CANVAS CONTENT
-    # ========================================================
+    
 
     def resize_canvas_content(self, event):
 
@@ -429,10 +388,7 @@ class WeatherApp:
             width=event.width
         )
 
-    # ========================================================
-    # MOUSE WHEEL - WINDOWS
-    # ========================================================
-
+   
     def on_mousewheel(self, event):
 
         self.canvas.yview_scroll(
@@ -440,9 +396,7 @@ class WeatherApp:
             "units"
         )
 
-    # ========================================================
-    # MOUSE WHEEL - LINUX UP
-    # ========================================================
+    
 
     def on_mousewheel_linux_up(self, event):
 
@@ -451,9 +405,7 @@ class WeatherApp:
             "units"
         )
 
-    # ========================================================
-    # MOUSE WHEEL - LINUX DOWN
-    # ========================================================
+    
 
     def on_mousewheel_linux_down(self, event):
 
@@ -462,9 +414,7 @@ class WeatherApp:
             "units"
         )
 
-    # ========================================================
-    # CLEAR CONTENT
-    # ========================================================
+   
 
     def clear_content(self):
 
@@ -481,10 +431,6 @@ class WeatherApp:
         self.canvas.configure(
             scrollregion=self.canvas.bbox("all")
         )
-
-    # ========================================================
-    # WELCOME
-    # ========================================================
 
     def show_welcome(self):
 
@@ -543,9 +489,7 @@ class WeatherApp:
             pady=8
         )
 
-    # ========================================================
-    # ERROR
-    # ========================================================
+   
 
     def show_error(self, message):
 
@@ -589,9 +533,7 @@ class WeatherApp:
             wraplength=700
         ).pack()
 
-    # ========================================================
-    # GET WEATHER
-    # ========================================================
+    
 
     def get_weather(self):
 
@@ -623,9 +565,7 @@ class WeatherApp:
             daemon=True
         ).start()
 
-    # ========================================================
-    # WEATHER WORKER
-    # ========================================================
+  
 
     def weather_worker(self, city):
 
@@ -670,9 +610,7 @@ class WeatherApp:
                 )
             )
 
-    # ========================================================
-    # DISPLAY WEATHER
-    # ========================================================
+  
 
     def display_weather(self, data):
 
@@ -693,9 +631,7 @@ class WeatherApp:
 
         location = data["location"]
 
-        # ----------------------------------------------------
-        # TOP SECTION
-        # ----------------------------------------------------
+     
 
         top_frame = tk.Frame(
             self.content_frame,
@@ -706,9 +642,7 @@ class WeatherApp:
             fill="x"
         )
 
-        # ----------------------------------------------------
-        # CURRENT WEATHER CARD
-        # ----------------------------------------------------
+        
 
         current_card = self.create_card(
             top_frame
@@ -727,9 +661,7 @@ class WeatherApp:
             location
         )
 
-        # ----------------------------------------------------
-        # DETAILS CARD
-        # ----------------------------------------------------
+        
 
         details_card = self.create_card(
             top_frame
@@ -747,9 +679,7 @@ class WeatherApp:
             current
         )
 
-        # ----------------------------------------------------
-        # HOURLY TITLE
-        # ----------------------------------------------------
+       
 
         tk.Label(
             self.content_frame,
@@ -766,9 +696,7 @@ class WeatherApp:
             pady=(18, 8)
         )
 
-        # ----------------------------------------------------
-        # HOURLY FORECAST
-        # ----------------------------------------------------
+      
 
         hourly_frame = tk.Frame(
             self.content_frame,
@@ -784,9 +712,8 @@ class WeatherApp:
             forecast
         )
 
-        # ----------------------------------------------------
-        # DAILY TITLE
-        # ----------------------------------------------------
+       
+       
 
         tk.Label(
             self.content_frame,
@@ -803,9 +730,7 @@ class WeatherApp:
             pady=(18, 8)
         )
 
-        # ----------------------------------------------------
-        # DAILY FORECAST
-        # ----------------------------------------------------
+       
 
         daily_frame = tk.Frame(
             self.content_frame,
@@ -827,9 +752,7 @@ class WeatherApp:
             self.update_scroll_region
         )
 
-    # ========================================================
-    # CARD
-    # ========================================================
+   
 
     def create_card(self, parent):
 
@@ -840,9 +763,7 @@ class WeatherApp:
             highlightbackground="#dbe5e8"
         )
 
-    # ========================================================
-    # CURRENT WEATHER CARD
-    # ========================================================
+  
 
     def populate_current_card(
         self,
@@ -851,9 +772,7 @@ class WeatherApp:
         location
     ):
 
-        # ----------------------------------------------------
-        # LOCATION
-        # ----------------------------------------------------
+     
 
         tk.Label(
             card,
@@ -873,17 +792,13 @@ class WeatherApp:
             pady=(18, 0)
         )
 
-        # ----------------------------------------------------
-        # CONDITION
-        # ----------------------------------------------------
+
 
         condition = current[
             "weather"
         ][0]
 
-        # ----------------------------------------------------
-        # MAIN WEATHER
-        # ----------------------------------------------------
+      
 
         main_frame = tk.Frame(
             card,
@@ -896,9 +811,7 @@ class WeatherApp:
             pady=10
         )
 
-        # ----------------------------------------------------
-        # WEATHER ICON
-        # ----------------------------------------------------
+       
 
         icon = load_weather_icon(
             condition["icon"],
@@ -919,9 +832,7 @@ class WeatherApp:
                 icon
             )
 
-        # ----------------------------------------------------
-        # TEMPERATURE
-        # ----------------------------------------------------
+       
 
         temperature = current[
             "main"
@@ -945,9 +856,7 @@ class WeatherApp:
             padx=10
         )
 
-        # ----------------------------------------------------
-        # CONDITION DESCRIPTION
-        # ----------------------------------------------------
+       
 
         tk.Label(
             main_frame,
@@ -965,10 +874,7 @@ class WeatherApp:
             side="left"
         )
 
-    # ========================================================
-    # DETAILS
-    # ========================================================
-
+   
     def populate_details_card(
         self,
         card,
@@ -991,43 +897,32 @@ class WeatherApp:
             pady=(18, 10)
         )
 
-        # ----------------------------------------------------
-        # FEELS LIKE
-        # ----------------------------------------------------
+       
 
         feels_like = format_temperature(
             current["main"]["feels_like"],
             self.units
         )
 
-        # ----------------------------------------------------
-        # HUMIDITY
-        # ----------------------------------------------------
+       
 
         humidity = (
             f'{current["main"]["humidity"]}%'
         )
 
-        # ----------------------------------------------------
-        # WIND
-        # ----------------------------------------------------
-
+      
         wind = format_wind_speed(
             current["wind"]["speed"],
             self.units
         )
 
-        # ----------------------------------------------------
-        # PRESSURE
-        # ----------------------------------------------------
+       
 
         pressure = (
             f'{current["main"]["pressure"]} hPa'
         )
 
-        # ----------------------------------------------------
-        # VISIBILITY
-        # ----------------------------------------------------
+       
 
         visibility = (
             f'{current.get("visibility", 0) / 1000:.1f} km'
@@ -1041,9 +936,7 @@ class WeatherApp:
             ("Visibility", visibility)
         ]
 
-        # ----------------------------------------------------
-        # CREATE ROWS
-        # ----------------------------------------------------
+        
 
         for label_text, value in rows:
 
@@ -1085,9 +978,7 @@ class WeatherApp:
                 side="right"
             )
 
-    # ========================================================
-    # NEXT FORECAST PERIODS
-    # ========================================================
+
 
     def populate_hourly(
         self,
@@ -1119,9 +1010,7 @@ class WeatherApp:
                 pady=2
             )
 
-            # ------------------------------------------------
-            # TIME
-            # ------------------------------------------------
+           
 
             dt = datetime.fromtimestamp(
                 item["dt"]
@@ -1145,9 +1034,7 @@ class WeatherApp:
                 pady=(10, 2)
             )
 
-            # ------------------------------------------------
-            # ICON
-            # ------------------------------------------------
+           
 
             icon = load_weather_icon(
                 item["weather"][0]["icon"],
@@ -1166,9 +1053,7 @@ class WeatherApp:
                     icon
                 )
 
-            # ------------------------------------------------
-            # TEMPERATURE
-            # ------------------------------------------------
+           
 
             tk.Label(
                 card,
@@ -1185,9 +1070,7 @@ class WeatherApp:
                 )
             ).pack()
 
-            # ------------------------------------------------
-            # DESCRIPTION
-            # ------------------------------------------------
+           
 
             tk.Label(
                 card,
@@ -1205,9 +1088,7 @@ class WeatherApp:
                 pady=(0, 10)
             )
 
-    # ========================================================
-    # DAILY FORECAST
-    # ========================================================
+  
 
     def populate_daily(
         self,
@@ -1237,9 +1118,7 @@ class WeatherApp:
                 pady=2
             )
 
-            # ------------------------------------------------
-            # DATE
-            # ------------------------------------------------
+        
 
             tk.Label(
                 card,
@@ -1259,9 +1138,7 @@ class WeatherApp:
                 day_data["representative"]
             )
 
-            # ------------------------------------------------
-            # ICON
-            # ------------------------------------------------
+          
 
             icon = load_weather_icon(
                 representative["weather"][0]["icon"],
@@ -1280,9 +1157,7 @@ class WeatherApp:
                     icon
                 )
 
-            # ------------------------------------------------
-            # HIGH / LOW
-            # ------------------------------------------------
+            
 
             tk.Label(
                 card,
@@ -1299,9 +1174,6 @@ class WeatherApp:
                 )
             ).pack()
 
-            # ------------------------------------------------
-            # DESCRIPTION
-            # ------------------------------------------------
 
             tk.Label(
                 card,
@@ -1319,9 +1191,6 @@ class WeatherApp:
                 pady=(3, 12)
             )
 
-    # ========================================================
-    # UNIT TOGGLE
-    # ========================================================
 
     def toggle_units(self):
 
@@ -1346,9 +1215,7 @@ class WeatherApp:
 
             self.get_weather()
 
-    # ========================================================
-    # MY LOCATION
-    # ========================================================
+   
 
     def use_my_location(self):
 
@@ -1366,9 +1233,7 @@ class WeatherApp:
             daemon=True
         ).start()
 
-    # ========================================================
-    # LOCATION WORKER
-    # ========================================================
+    
 
     def location_worker(self):
 
@@ -1392,9 +1257,6 @@ class WeatherApp:
                 )
             )
 
-    # ========================================================
-    # LOCATION FOUND
-    # ========================================================
 
     def location_found(
         self,
@@ -1421,9 +1283,7 @@ class WeatherApp:
 
         self.get_weather()
 
-    # ========================================================
-    # LOADING
-    # ========================================================
+   
 
     def set_loading(
         self,
@@ -1465,9 +1325,7 @@ class WeatherApp:
 
         self.root.update_idletasks()
 
-    # ========================================================
-    # ERROR HANDLER
-    # ========================================================
+    
 
     def handle_error(
         self,

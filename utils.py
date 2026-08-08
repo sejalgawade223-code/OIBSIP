@@ -1,7 +1,3 @@
-# ============================================================
-# WeatherNow - Utility Functions
-# ============================================================
-
 import io
 
 import requests
@@ -11,9 +7,6 @@ from PIL import Image, ImageTk
 from config import REQUEST_TIMEOUT
 
 
-# ============================================================
-# Temperature Formatting
-# ============================================================
 
 def format_temperature(
     temperature,
@@ -27,9 +20,7 @@ def format_temperature(
     return f"{temperature:.0f}°F"
 
 
-# ============================================================
-# Wind Formatting
-# ============================================================
+
 
 def format_wind_speed(
     speed,
@@ -43,9 +34,6 @@ def format_wind_speed(
     return f"{speed:.1f} mph"
 
 
-# ============================================================
-# Weather Icon
-# ============================================================
 
 def load_weather_icon(
     icon_code,
@@ -86,9 +74,7 @@ def load_weather_icon(
         return None
 
 
-# ============================================================
-# Location Name
-# ============================================================
+
 
 def format_location_name(location):
 
@@ -105,9 +91,6 @@ def format_location_name(location):
     )
 
 
-# ============================================================
-# Weather Description
-# ============================================================
 
 def format_description(
     description

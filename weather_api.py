@@ -1,7 +1,3 @@
-# ============================================================
-# WeatherNow - Weather API
-# ============================================================
-
 import requests
 
 from config import (
@@ -11,9 +7,7 @@ from config import (
 )
 
 
-# ============================================================
-# Current Weather
-# ============================================================
+
 
 def get_current_weather(lat, lon, units="metric"):
 
@@ -72,9 +66,7 @@ def get_current_weather(lat, lon, units="metric"):
         )
 
 
-# ============================================================
-# 5-Day Forecast
-# ============================================================
+
 
 def get_forecast(lat, lon, units="metric"):
 

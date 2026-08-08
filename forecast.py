@@ -1,14 +1,7 @@
-# ============================================================
-# WeatherNow - Forecast Processing
-# ============================================================
-
 from collections import defaultdict
 from datetime import datetime
 
 
-# ============================================================
-# Get Next Forecast Items
-# ============================================================
 
 def get_hourly_forecast(forecast_data, count=2):
 
@@ -20,9 +13,7 @@ def get_hourly_forecast(forecast_data, count=2):
     return forecast_list[:count]
 
 
-# ============================================================
-# Group Forecast By Day
-# ============================================================
+
 
 def group_forecast_by_day(forecast_data):
 
@@ -44,9 +35,7 @@ def group_forecast_by_day(forecast_data):
     return grouped
 
 
-# ============================================================
-# Get 5-Day Forecast
-# ============================================================
+
 
 def get_daily_forecast(
     forecast_data,
@@ -72,7 +61,7 @@ def get_daily_forecast(
             for item in items
         ]
 
-        # Select forecast closest to noon
+        
         representative = min(
             items,
             key=lambda item:
@@ -96,9 +85,7 @@ def get_daily_forecast(
     return result
 
 
-# ============================================================
-# Get Forecast Date
-# ============================================================
+
 
 def format_forecast_date(date_string):
 

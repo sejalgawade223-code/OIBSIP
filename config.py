@@ -1,8 +1,10 @@
-# ============================================================
-# WeatherNow - Configuration
-# ============================================================
+import os
+from dotenv import load_dotenv
 
-API_KEY = "d83034ecd7d533b47444b00ca88a8cb0"
+load_dotenv()
+
+
+API_KEY = os.getenv("OPENWEATHERMAP_API_KEY")
 
 BASE_URL = "https://api.openweathermap.org/data/2.5"
 GEO_URL = "https://api.openweathermap.org/geo/1.0"
@@ -11,9 +13,6 @@ IPINFO_URL = "https://ipinfo.io/json"
 REQUEST_TIMEOUT = 10
 
 
-# ============================================================
-# Application Settings
-# ============================================================
 
 APP_TITLE = "WeatherNow"
 
@@ -23,9 +22,6 @@ WINDOW_HEIGHT = 820
 DEFAULT_UNITS = "metric"
 
 
-# ============================================================
-# Colors
-# ============================================================
 
 BG_COLOR = "#eef5f7"
 CARD_COLOR = "#ffffff"
